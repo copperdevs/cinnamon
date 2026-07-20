@@ -8,5 +8,6 @@ public abstract class Hook
     protected Hook()
     {
         HookHandler.RegisterHook(this);
+        Written.PushLine($"Registered hook of type {GetType().FullName}");
     }
 }

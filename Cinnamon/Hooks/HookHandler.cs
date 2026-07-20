@@ -2,20 +2,35 @@ namespace Cinnamon.Hooks;
 
 public static class HookHandler
 {
-    private static readonly List<Hook> Hooks = [];
+    private static readonly Dictionary<Guid, List<Hook>> HookGroups = [];
+    public static readonly Guid DefaultGroup = Guid.Empty;
 
-    public static bool AnyDiff => Hooks.Any(h => h.IsDifferent);
+    private static Guid currentGroup = DefaultGroup;
+
+    public static bool AnyDiff => HookGroups[currentGroup].Any(h => h.IsDifferent);
 
     internal static void RegisterHook(Hook hook)
     {
-        Hooks.Add(hook);
+        HookGroups[currentGroup].Add(hook);
+        Written.PushLine($"Hook of type {hook.GetType().FullName} registered to group {currentGroup}");
     }
 
     public static void UpdateAllHooks()
     {
-        foreach (var hook in Hooks)
+        foreach (var hook in HookGroups[currentGroup])
             hook.Update();
     }
-    
-    internal static void ClearHooks() => Hooks.Clear();
+
+    public static void SetGroup(Guid group)
+    {
+        currentGroup = group;
+        if (!HookGroups.ContainsKey(currentGroup))
+            HookGroups.Add(currentGroup, []);
+        
+        var inGroup = HookGroups[currentGroup].Count;
+        Written.PushLine($"Set hook group to {group} (enabling {inGroup} hook{(inGroup == 1 ? "" : "s")})");
+    }
+
+    internal static void ClearHooks() => HookGroups[currentGroup].Clear();
+    internal static void ClearAllHooks() => HookGroups.Clear();
 }

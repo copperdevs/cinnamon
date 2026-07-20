@@ -2,5 +2,11 @@ namespace Cinnamon.Screens;
 
 public abstract class Screen
 {
-    public abstract void OnRender();
+    public virtual void OnUpdate()
+    {
+    }
+
+    public virtual void OnRender()
+    {
+    }
 }

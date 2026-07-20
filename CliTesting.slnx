@@ -3,6 +3,7 @@
   <Project Path="CliTesting/CliTesting.csproj" />
   <Folder Name="/Repo/">
     <File Path=".gitignore" />
+    <File Path="CliTesting\bin\Debug\net10.0\written.log" />
     <File Path="License.txt" />
     <File Path="ReadMe.md" />
   </Folder>
