@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="Cinnamon/Cinnamon.csproj" />
+  <Project Path="CliTesting/CliTesting.csproj" />
+  <Folder Name="/Repo/">
+    <File Path=".gitignore" />
+    <File Path="License.txt" />
+    <File Path="ReadMe.md" />
+  </Folder>
+</Solution>
