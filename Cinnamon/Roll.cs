@@ -32,11 +32,11 @@ public static class Roll
             currentConsoleWindowSize = currentConsoleWindowSize with { X = Console.WindowWidth, Y = Console.WindowHeight };
         }
 
+        currentScreenInstance?.OnUpdate();
+        
         if (firstRun || forceRefresh)
             Console.Clear();
-
-        currentScreenInstance?.OnUpdate();
-
+        
         if (HookHandler.AnyDiff || (currentScreenInstance is not null && !finishedScreenFirstWrite) || (firstRun || forceRefresh))
         {
             HookHandler.UpdateAllHooks();
@@ -77,5 +77,20 @@ public static class Roll
         var group = Guid.NewGuid();
         screenHookGroups.Add(type, group);
         return group;
+    }
+
+    public static void SetLineContents(int line, string contents)
+    {
+        
+    }
+
+    public static void PushLine(string contents)
+    {
+        
+    }
+
+    public static void ReserveBottom(string contents)
+    {
+        
     }
 }
