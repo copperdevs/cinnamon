@@ -15,18 +15,19 @@ public static class ScreenSelector
     }
 
     public static Type GetFirst() => Screens.First();
-
+    
     public static void Render<T>() where T : Screen, new()
     {
-        Console.CursorTop = Console.WindowHeight - 1;
+        // Console.CursorTop = Console.WindowHeight - 1;
 
         var text = "";
 
         for (var i = 0; i < Screens.Count; i++)
             text += $"{SelectorCharacters[i]}: {Screens[i].Name}{(i + 1 == Screens.Count ? "" : " ")}";
 
-        Console.Write(text);
-        Console.CursorLeft = text.IndexOf(SelectorCharacters[Screens.IndexOf(typeof(T))], StringComparison.OrdinalIgnoreCase);
+        // Console.Write(text);
+        // Console.CursorLeft = text.IndexOf(SelectorCharacters[Screens.IndexOf(typeof(T))], StringComparison.OrdinalIgnoreCase);
+        Roll.ReserveBottom(text); // TODO: cursor doesn't hover over the current page as its suppose to d
     }
 
     public static void Update<T>() where T : Screen, new()

@@ -1,3 +1,4 @@
+using Cinnamon;
 using Cinnamon.Hooks;
 using Cinnamon.Screens;
 
@@ -15,8 +16,8 @@ public class TimeScreen : Screen
 
     public override void OnRender()
     {
-        Console.WriteLine($"Current Time: {CurrentTime.GetValue():HH:mm:ss}");
-        Console.WriteLine($"Render Time: {DateTime.Now:HH:mm:ss}");
+        Roll.PushLine($"Current Time: {CurrentTime.GetValue():HH:mm:ss}");
+        Roll.PushLine($"Render Time: {DateTime.Now:HH:mm:ss}");
 
         ScreenSelector.Render<TimeScreen>();
     }

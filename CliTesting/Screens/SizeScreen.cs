@@ -1,3 +1,4 @@
+using Cinnamon;
 using Cinnamon.Hooks;
 using Cinnamon.Screens;
 using CopperDevs.Celesium;
@@ -16,8 +17,10 @@ public class SizeScreen : Screen
 
     public override void OnRender()
     {
-        Console.WriteLine(ScreenSize.GetValue());
-        Console.WriteLine($"Render Time: {DateTime.Now:HH:mm:ss}");
+        Roll.PushLine($"{ScreenSize.GetValue()}");
+        Roll.PushLine($"Render Time: {DateTime.Now:HH:mm:ss}");
+        
+        Console.WriteLine();
 
         ScreenSelector.Render<SizeScreen>();
     }

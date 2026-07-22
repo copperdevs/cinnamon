@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Numerics;
 using Cinnamon.Hooks;
 using Cinnamon.Screens;
@@ -24,6 +25,10 @@ public static class Roll
 
     private static Vector2 currentConsoleWindowSize = new(Console.WindowWidth, Console.WindowHeight);
 
+    private static readonly ConcurrentBag<string> UnorderedLineContents = [];
+    private static readonly Dictionary<int, string> OrderedLineContents = [];
+    private static string? reservedBottom;
+
     public static void Render()
     {
         if ((int)currentConsoleWindowSize.X != Console.WindowWidth || (int)currentConsoleWindowSize.Y != Console.WindowHeight)
@@ -33,10 +38,10 @@ public static class Roll
         }
 
         currentScreenInstance?.OnUpdate();
-        
+
         if (firstRun || forceRefresh)
             Console.Clear();
-        
+
         if (HookHandler.AnyDiff || (currentScreenInstance is not null && !finishedScreenFirstWrite) || (firstRun || forceRefresh))
         {
             HookHandler.UpdateAllHooks();
@@ -55,6 +60,8 @@ public static class Roll
         forceRefresh = false;
         Thread.Sleep(1);
     }
+
+    #region screen handling
 
     public static void SetScreen<T>() where T : Screen, new() => SetScreen(new T());
 
@@ -77,5 +84,49 @@ public static class Roll
         var group = Guid.NewGuid();
         screenHookGroups.Add(type, group);
         return group;
+    }
+
+    #endregion
+
+    // todo: wrote this and commited it without ANY testing 😛 
+    private static string[] CollapseLineContents()
+    {
+        var amount = UnorderedLineContents.Count + OrderedLineContents.Count;
+        var lines = new string[amount];
+
+        for (var i = 0; i < amount; i++)
+        {
+            if (OrderedLineContents.TryGetValue(i - 1, out var content) || UnorderedLineContents.TryTake(out content))
+                lines[i] = content;
+            else
+                lines[i] = string.Empty;
+        }
+
+        return lines;
+    }
+
+    // note: woah wtf actual documentation? (its shit still LOL)
+    /// <summary>
+    /// specify the exact line certain text should be on
+    /// </summary>
+    /// <param name="line">which line it should be on</param>
+    /// <param name="contents">text the line should display</param>
+    /// <exception cref="ArgumentOutOfRangeException">thrown if line is equal to or below zero</exception>
+    /// <remarks>does not refer to the actual line of the console</remarks>
+    public static void SetLineContents(int line, string contents)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(line);
+        OrderedLineContents[line] = contents;
+    }
+
+    // TODO: Console.Write/Console.WriteLine support a fuckton more datatypes than just string :p probally need to look into handling those too
+    public static void PushLine(string contents)
+    {
+        UnorderedLineContents.Add(contents);
+    }
+
+    public static void ReserveBottom(string contents)
+    {
+        reservedBottom = contents;
     }
 }
