@@ -78,19 +78,4 @@ public static class Roll
         screenHookGroups.Add(type, group);
         return group;
     }
-
-    public static void SetLineContents(int line, string contents)
-    {
-        
-    }
-
-    public static void PushLine(string contents)
-    {
-        
-    }
-
-    public static void ReserveBottom(string contents)
-    {
-        
-    }
 }

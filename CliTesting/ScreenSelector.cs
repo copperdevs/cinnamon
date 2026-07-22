@@ -16,9 +16,6 @@ public static class ScreenSelector
 
     public static Type GetFirst() => Screens.First();
 
-    /// <remarks>
-    /// uses <see cref="Cinnamon.Roll.ReserveBottom"/>
-    /// </remarks>
     public static void Render<T>() where T : Screen, new()
     {
         Console.CursorTop = Console.WindowHeight - 1;
